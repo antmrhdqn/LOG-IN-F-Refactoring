@@ -72,8 +72,13 @@ export const callRegisterMemberAPI = async (formData) => {
     console.log('formData:',formData);
 
     try {
-        const result = await axios.post(`${API_BASE_URL}/signUp`, 
-        formData
+        const result = await axios.post(`${API_BASE_URL}/signUp`,
+        formData,
+        {
+            headers: {
+                Authorization: `Bearer ${window.localStorage.getItem('accessToken')}`,
+            },
+        }
     );
     console.log('Registration successful:', result);
     } catch (error) {
